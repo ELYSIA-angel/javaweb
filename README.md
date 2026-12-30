@@ -50,7 +50,8 @@ JavaWeb/
 ├── docs/
 │   ├── run-guide.md         # 运行手册（本地开发、演示账号、Docker 部署、验收路径）
 │   ├── demo-data.md         # 演示数据清单与分角色演示路径
-│   └── stage0-framework.md  # 框架设计思考记录
+│   ├── stage0-framework.md  # 框架设计思考记录
+│   └── report/              # 设计报告、AI 使用说明与对话记录（Markdown / Word / PDF）
 ├── docker-compose.yml       # postgres + backend + frontend 编排
 ├── .env.example             # 部署参数示例（POSTGRES_PASSWORD / POSTGRES_PORT / HTTP_PORT）
 ├── .gitignore
