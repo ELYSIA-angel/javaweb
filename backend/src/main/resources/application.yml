@@ -1,0 +1,37 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: CW_SESSION
+        http-only: true
+        same-site: lax
+
+spring:
+  application:
+    name: campuswork
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/campuswork}
+    username: ${DB_USERNAME:campuswork}
+    password: ${DB_PASSWORD:campuswork}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+app:
+  upload-dir: ${APP_UPLOAD_DIR:./uploads}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
