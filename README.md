@@ -49,6 +49,7 @@ JavaWeb/
 │   └── docker-start.ps1 / docker-stop.ps1        # Docker 一键构建启动 / 停止
 ├── docs/
 │   ├── run-guide.md         # 运行手册（本地开发、演示账号、Docker 部署、验收路径）
+│   ├── demo-data.md         # 演示数据清单与分角色演示路径
 │   └── stage0-framework.md  # 框架设计思考记录
 ├── docker-compose.yml       # postgres + backend + frontend 编排
 ├── .env.example             # 部署参数示例（POSTGRES_PASSWORD / POSTGRES_PORT / HTTP_PORT）
@@ -115,11 +116,21 @@ powershell -ExecutionPolicy Bypass -File scripts\dev-all.ps1
 | --- | --- | --- |
 | `admin` | 超级管理员 | 全部功能；专业/班级/课程/教学班维护 |
 | `jiaowu` | 教务管理员 | 专业/班级/课程/教学班维护 |
-| `teacher1` | 教师 | 数据结构 A 班、操作系统 A 班 |
-| `teacher2` | 教师 | 计算机网络 A 班、数据库原理 A 班 |
-| `student1` ~ `student8` | 学生 | student1、student2 在数据结构 A 班 |
+| `teacher1`（张明） | 教师 | 数据结构 A 班、操作系统 A 班、操作系统 B 班（上学期） |
+| `teacher2`（李华） | 教师 | 计算机网络 A 班、数据库原理 A 班、计算机网络 B 班（上学期） |
+| `teacher3`（王芳） | 教师 | Java程序设计 A 班、算法设计与分析 A 班 |
+| `teacher4`（赵强） | 教师 | 人工智能导论 A 班、机器学习基础 A 班 |
+| `student1` ~ `student24` | 学生 | 6 个行政班每班 4 人，覆盖 4 个专业 |
 
-首次空库启动时由 Flyway 建表（V1~V4），并自动写入演示数据：4 个角色、12 个账号、4 个专业、6 个班级、8 门课程、4 个教学班、15 条选课、12 道题（覆盖六种题型）、3 份试卷（进行中 / 草稿 / 已出分）、2 条成绩通知等。
+首次空库启动时由 Flyway 建表（V1~V4），并自动写入完整演示数据：
+
+- **人员与组织**：30 个账号（1 超管、1 教务、4 教师、24 学生）、4 个专业、6 个班级、8 门课程、10 个教学班（含 2 个上学期教学班）、67 条选课记录。
+- **题库**：36 道题（单选 10、多选 6、判断 6、填空 6、简答 4、编程 4），覆盖 8 门课程知识点与三级难度，创建人分布在 4 位教师。
+- **作业/考试**：14 份，覆盖 10 个教学班与全部状态：草稿 2、已发布待开考 2、进行中 2、已截止待批改 2、批改中 1、已批改待发布 1、已出分 3、已归档 2（含上学期历史数据）。
+- **作答与判分**：51 份提交（作答中 2、待批改 9、已判分 40）、209 条作答明细；16 条编程题判题任务覆盖 5 种评测结果（通过、答案错误、编译错误、超时、运行错误）。
+- **成绩闭环**：8 条申诉（待处理 3、已通过 3、已驳回 2）、71 条站内通知（已读 21 / 未读 50）、5 个真实可下载的演示文件（归属管理员/教师/学生）。
+
+更详细的清单与分角色演示路径见 [docs/demo-data.md](docs/demo-data.md)。
 
 ---
 
@@ -127,7 +138,7 @@ powershell -ExecutionPolicy Bypass -File scripts\dev-all.ps1
 
 - 数据库：PostgreSQL 16，库名 `campuswork`，账号/密码 `campuswork / campuswork`（容器内网地址 `postgres:5432`；宿主机映射 `localhost:5433`）。
 - 表结构版本管理：Flyway 迁移脚本位于 `backend/src/main/resources/db/migration/`（V1 基础组织与用户、V2 种子数据、V3 作业考试业务表、V4 文件表）。
-- 完整备份文件：`database/campuswork.sql`（2026-12-30 导出，包含当前运行库的结构、Flyway 记录与全部演示数据，20 张表）。
+- 完整备份文件：`database/campuswork.sql`（2026-12-30 导出，约 125 KB，包含当前运行库的结构、Flyway 记录与全量演示数据：30 账号、36 题、14 份作业考试、51 份提交等，20 张表；已实际验证可完整恢复）。
 - 还原方式（Docker 部署环境，项目根目录执行）：
 
 ```powershell
